@@ -160,10 +160,10 @@
       "id": "security_layer",
       "label": "Security Layer",
       "x": 842,
-      "y": -675,
+      "y": -727,
       "icon": "https://fd-infracodebase-v2-static-prd-hvdmeqbraxfjhdb9.z01.azurefd.net/public/icons/aws/security/security-hub.png",
       "type": "container",
-      "width": 640,
+      "width": 641,
       "height": 637
     },
     {
@@ -204,10 +204,10 @@
     {
       "id": "monitoring",
       "label": "Monitoring",
+      "x": 1963,
+      "y": 1332,
       "icon": "https://fd-infracodebase-v2-static-prd-hvdmeqbraxfjhdb9.z01.azurefd.net/public/icons/gcp/operations/monitoring.png",
       "type": "container",
-      "x": 1963,
-      "y": 1312,
       "width": 300,
       "height": 580
     },
@@ -232,10 +232,10 @@
     {
       "id": "kms",
       "label": "KMS",
+      "x": 2641,
+      "y": 416,
       "subtitle": "Encryption Keys",
-      "icon": "https://fd-infracodebase-v2-static-prd-hvdmeqbraxfjhdb9.z01.azurefd.net/public/icons/aws/security/key-management-service.png",
-      "x": 2611,
-      "y": 416
+      "icon": "https://fd-infracodebase-v2-static-prd-hvdmeqbraxfjhdb9.z01.azurefd.net/public/icons/aws/security/key-management-service.png"
     },
     {
       "id": "terraform",
