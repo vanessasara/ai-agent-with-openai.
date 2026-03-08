@@ -7,10 +7,10 @@
       "subtitle": "10.0.0.0/16",
       "icon": "https://fd-infracodebase-v2-static-prd-hvdmeqbraxfjhdb9.z01.azurefd.net/public/icons/aws/network/vpc.png",
       "type": "container",
-      "x": 712,
+      "x": 721,
       "y": 10,
-      "width": 1829,
-      "height": 1233
+      "width": 1820,
+      "height": 1222
     },
     {
       "id": "public_subnet",
@@ -19,7 +19,7 @@
       "icon": "https://fd-infracodebase-v2-static-prd-hvdmeqbraxfjhdb9.z01.azurefd.net/public/icons/aws/network/public-subnet.png",
       "type": "container",
       "x": 90,
-      "y": 132,
+      "y": 460,
       "width": 520,
       "height": 330,
       "parentId": "vpc"
@@ -47,10 +47,10 @@
       "subtitle": "10.0.2.0/24",
       "icon": "https://fd-infracodebase-v2-static-prd-hvdmeqbraxfjhdb9.z01.azurefd.net/public/icons/aws/network/private-subnet.png",
       "type": "container",
-      "x": 819,
+      "x": 796,
       "y": 90,
-      "width": 920,
-      "height": 1053,
+      "width": 934,
+      "height": 1042,
       "parentId": "vpc"
     },
     {
@@ -61,8 +61,8 @@
       "type": "container",
       "x": 90,
       "y": 90,
-      "width": 740,
-      "height": 873,
+      "width": 754,
+      "height": 862,
       "parentId": "private_subnet"
     },
     {
@@ -70,7 +70,7 @@
       "label": "Next.js Frontend",
       "subtitle": "frontend-deployment",
       "icon": "https://fd-infracodebase-v2-static-prd-hvdmeqbraxfjhdb9.z01.azurefd.net/public/icons/programming/framework/nextjs.png",
-      "x": 90,
+      "x": 104,
       "y": 363,
       "parentId": "eks"
     },
@@ -79,7 +79,7 @@
       "label": "Python Backend",
       "subtitle": "backend-deployment",
       "icon": "https://fd-infracodebase-v2-static-prd-hvdmeqbraxfjhdb9.z01.azurefd.net/public/icons/azure/ai/azure-openai.png",
-      "x": 310,
+      "x": 324,
       "y": 363,
       "parentId": "eks"
     },
@@ -88,7 +88,7 @@
       "label": "MongoDB",
       "subtitle": "Primary Database",
       "icon": "https://fd-infracodebase-v2-static-prd-hvdmeqbraxfjhdb9.z01.azurefd.net/public/icons/onprem/database/mongodb.png",
-      "x": 530,
+      "x": 544,
       "y": 486,
       "parentId": "eks"
     },
@@ -97,7 +97,7 @@
       "label": "Redis Cache",
       "subtitle": "Session & Cache",
       "icon": "https://fd-infracodebase-v2-static-prd-hvdmeqbraxfjhdb9.z01.azurefd.net/public/icons/onprem/inmemory/redis.png",
-      "x": 530,
+      "x": 544,
       "y": 236,
       "parentId": "eks"
     },
@@ -106,7 +106,7 @@
       "label": "Secrets Manager",
       "subtitle": "API Keys & Secrets",
       "icon": "https://fd-infracodebase-v2-static-prd-hvdmeqbraxfjhdb9.z01.azurefd.net/public/icons/aws/security/secrets-manager.png",
-      "x": 281,
+      "x": 324,
       "y": 90,
       "parentId": "eks"
     },
@@ -115,8 +115,8 @@
       "label": "ArgoCD",
       "subtitle": "GitOps Controller",
       "icon": "https://fd-infracodebase-v2-static-prd-hvdmeqbraxfjhdb9.z01.azurefd.net/public/icons/onprem/gitops/argocd.png",
-      "x": 109,
-      "y": 633,
+      "x": 90,
+      "y": 622,
       "parentId": "eks"
     },
     {
@@ -124,8 +124,8 @@
       "label": "GitHub Actions",
       "icon": "https://fd-infracodebase-v2-static-prd-hvdmeqbraxfjhdb9.z01.azurefd.net/public/icons/onprem/vcs/github.png",
       "type": "container",
-      "x": -253,
-      "y": 559,
+      "x": -504,
+      "y": 483,
       "width": 520,
       "height": 580
     },
@@ -159,8 +159,8 @@
     {
       "id": "security_layer",
       "label": "Security Layer",
-      "x": 583,
-      "y": -727,
+      "x": 842,
+      "y": -675,
       "icon": "https://fd-infracodebase-v2-static-prd-hvdmeqbraxfjhdb9.z01.azurefd.net/public/icons/aws/security/security-hub.png",
       "type": "container",
       "width": 640,
@@ -171,7 +171,7 @@
       "label": "Route 53",
       "subtitle": "DNS Management",
       "icon": "https://fd-infracodebase-v2-static-prd-hvdmeqbraxfjhdb9.z01.azurefd.net/public/icons/aws/network/route-53.png",
-      "x": 190,
+      "x": 90,
       "y": 90,
       "parentId": "security_layer"
     },
@@ -189,8 +189,8 @@
       "label": "AWS Shield",
       "subtitle": "DDoS Protection",
       "icon": "https://fd-infracodebase-v2-static-prd-hvdmeqbraxfjhdb9.z01.azurefd.net/public/icons/aws/security/shield.png",
-      "x": 430,
-      "y": 147,
+      "x": 431,
+      "y": 90,
       "parentId": "security_layer"
     },
     {
@@ -206,8 +206,8 @@
       "label": "Monitoring",
       "icon": "https://fd-infracodebase-v2-static-prd-hvdmeqbraxfjhdb9.z01.azurefd.net/public/icons/gcp/operations/monitoring.png",
       "type": "container",
-      "x": 2652,
-      "y": 592,
+      "x": 1963,
+      "y": 1312,
       "width": 300,
       "height": 580
     },
@@ -234,24 +234,24 @@
       "label": "KMS",
       "subtitle": "Encryption Keys",
       "icon": "https://fd-infracodebase-v2-static-prd-hvdmeqbraxfjhdb9.z01.azurefd.net/public/icons/aws/security/key-management-service.png",
-      "x": 2742,
-      "y": 342
+      "x": 2611,
+      "y": 416
     },
     {
       "id": "terraform",
       "label": "Terraform",
       "subtitle": "Infrastructure as Code",
       "icon": "https://fd-infracodebase-v2-static-prd-hvdmeqbraxfjhdb9.z01.azurefd.net/public/icons/onprem/iac/terraform.png",
-      "x": -11,
-      "y": 300
+      "x": 233,
+      "y": 400
     },
     {
       "id": "git_push",
       "label": "Git Push",
       "subtitle": "Developer Code",
-      "icon": "/icons/onprem/vcs/git.png",
-      "x": -500,
-      "y": 300
+      "icon": "https://fd-infracodebase-v2-static-prd-hvdmeqbraxfjhdb9.z01.azurefd.net/public/icons/onprem/vcs/git.png",
+      "x": -771,
+      "y": 712
     }
   ],
   "edges": [
@@ -347,7 +347,9 @@
       "id": "e16",
       "source": "nat",
       "target": "private_subnet",
-      "label": "Outbound Traffic"
+      "label": "Outbound Traffic",
+      "sourceHandle": "right",
+      "targetHandle": "left"
     },
     {
       "id": "e10",
