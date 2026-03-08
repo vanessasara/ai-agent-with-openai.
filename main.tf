@@ -94,7 +94,7 @@ resource "aws_vpc" "main" {
 # VPC Flow Logs
 resource "aws_cloudwatch_log_group" "vpc_flow_logs" {
   name              = "/aws/vpc/${var.project_name}-flow-logs"
-  retention_in_days = 30
+  retention_in_days = var.cloudwatch_log_retention_days
   kms_key_id        = aws_kms_key.main.arn
 }
 
@@ -162,7 +162,7 @@ resource "aws_internet_gateway" "main" {
 
 # Public Subnets
 resource "aws_subnet" "public" {
-  count             = 2
+  count             = var.availability_zones_count
   vpc_id            = aws_vpc.main.id
   cidr_block        = cidrsubnet(var.vpc_cidr, 8, count.index)
   availability_zone = data.aws_availability_zones.available.names[count.index]
@@ -178,7 +178,7 @@ resource "aws_subnet" "public" {
 
 # Private Subnets
 resource "aws_subnet" "private" {
-  count             = 2
+  count             = var.availability_zones_count
   vpc_id            = aws_vpc.main.id
   cidr_block        = cidrsubnet(var.vpc_cidr, 8, count.index + 10)
   availability_zone = data.aws_availability_zones.available.names[count.index]
@@ -487,7 +487,7 @@ resource "aws_iam_role_policy_attachment" "eks_nodes_policy" {
 resource "aws_eks_cluster" "main" {
   name     = "${var.project_name}-eks"
   role_arn = aws_iam_role.eks_cluster.arn
-  version  = "1.28"
+  version  = var.eks_cluster_version
 
   vpc_config {
     subnet_ids              = aws_subnet.private[*].id
@@ -523,16 +523,16 @@ resource "aws_eks_node_group" "main" {
   subnet_ids      = aws_subnet.private[*].id
 
   scaling_config {
-    desired_size = 3
-    max_size     = 5
-    min_size     = 2
+    desired_size = var.eks_node_desired_size
+    max_size     = var.eks_node_max_size
+    min_size     = var.eks_node_min_size
   }
 
   update_config {
     max_unavailable = 1
   }
 
-  instance_types = ["t3.medium"]
+  instance_types = var.eks_node_instance_types
 
   labels = {
     Environment = var.environment
@@ -594,7 +594,7 @@ resource "aws_s3_bucket_lifecycle_configuration" "alb_logs" {
     filter {}
 
     expiration {
-      days = 90
+      days = var.s3_log_expiration_days
     }
   }
 }
@@ -635,7 +635,7 @@ resource "aws_lb" "main" {
   security_groups    = [aws_security_group.alb.id]
   subnets            = aws_subnet.public[*].id
 
-  enable_deletion_protection = true
+  enable_deletion_protection = var.enable_deletion_protection
   enable_http2               = true
   drop_invalid_header_fields = true
 
@@ -662,7 +662,7 @@ resource "aws_lb_target_group" "main" {
   health_check {
     enabled             = true
     healthy_threshold   = 2
-    interval            = 30
+    interval            = var.alb_health_check_interval
     matcher             = "200"
     path                = "/health"
     port                = "traffic-port"
@@ -705,7 +705,7 @@ resource "aws_route53_zone" "main" {
 # CloudWatch Log Group for Route53 query logging
 resource "aws_cloudwatch_log_group" "route53_query_logs" {
   name              = "/aws/route53/${var.project_name}"
-  retention_in_days = 30
+  retention_in_days = var.cloudwatch_log_retention_days
   kms_key_id        = aws_kms_key.main.arn
 }
 
@@ -724,7 +724,7 @@ resource "aws_route53_hosted_zone_dnssec" "main" {
 # CloudWatch Log Group for WAF logs
 resource "aws_cloudwatch_log_group" "waf_logs" {
   name              = "aws-waf-logs-${var.project_name}"
-  retention_in_days = 30
+  retention_in_days = var.cloudwatch_log_retention_days
   kms_key_id        = aws_kms_key.main.arn
 }
 
@@ -747,7 +747,7 @@ resource "aws_wafv2_web_acl" "main" {
 
     statement {
       rate_based_statement {
-        limit              = 2000
+        limit              = var.waf_rate_limit
         aggregate_key_type = "IP"
       }
     }
@@ -858,7 +858,7 @@ resource "aws_secretsmanager_secret_rotation" "openai_api_key" {
   rotation_lambda_arn = var.rotation_lambda_arn
 
   rotation_rules {
-    automatically_after_days = 30
+    automatically_after_days = var.secrets_rotation_days
   }
 }
 
