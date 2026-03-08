@@ -7,8 +7,8 @@
       "subtitle": "10.0.0.0/16",
       "icon": "https://fd-infracodebase-v2-static-prd-hvdmeqbraxfjhdb9.z01.azurefd.net/public/icons/aws/network/vpc.png",
       "type": "container",
-      "x": 571,
-      "y": -31,
+      "x": 712,
+      "y": 10,
       "width": 1829,
       "height": 1233
     },
@@ -159,74 +159,74 @@
     {
       "id": "security_layer",
       "label": "Security Layer",
-      "x": 571,
-      "y": -606,
+      "x": 583,
+      "y": -727,
       "icon": "https://fd-infracodebase-v2-static-prd-hvdmeqbraxfjhdb9.z01.azurefd.net/public/icons/aws/security/security-hub.png",
       "type": "container",
       "width": 640,
-      "height": 556
+      "height": 637
     },
     {
       "id": "route53",
       "label": "Route 53",
-      "x": 190,
-      "y": 90,
       "subtitle": "DNS Management",
       "icon": "https://fd-infracodebase-v2-static-prd-hvdmeqbraxfjhdb9.z01.azurefd.net/public/icons/aws/network/route-53.png",
+      "x": 190,
+      "y": 90,
       "parentId": "security_layer"
     },
     {
       "id": "waf",
       "label": "AWS WAF",
-      "x": 90,
-      "y": 316,
       "subtitle": "Web Application Firewall",
       "icon": "https://fd-infracodebase-v2-static-prd-hvdmeqbraxfjhdb9.z01.azurefd.net/public/icons/aws/security/waf.png",
+      "x": 90,
+      "y": 340,
       "parentId": "security_layer"
     },
     {
       "id": "shield",
       "label": "AWS Shield",
-      "x": 430,
-      "y": 147,
       "subtitle": "DDoS Protection",
       "icon": "https://fd-infracodebase-v2-static-prd-hvdmeqbraxfjhdb9.z01.azurefd.net/public/icons/aws/security/shield.png",
+      "x": 430,
+      "y": 147,
       "parentId": "security_layer"
     },
     {
       "id": "igw",
       "label": "Internet Gateway",
-      "x": 290,
-      "y": 316,
       "icon": "https://fd-infracodebase-v2-static-prd-hvdmeqbraxfjhdb9.z01.azurefd.net/public/icons/aws/network/internet-gateway.png",
+      "x": 310,
+      "y": 397,
       "parentId": "security_layer"
     },
     {
       "id": "monitoring",
       "label": "Monitoring",
-      "x": 2652,
-      "y": 592,
       "icon": "https://fd-infracodebase-v2-static-prd-hvdmeqbraxfjhdb9.z01.azurefd.net/public/icons/gcp/operations/monitoring.png",
       "type": "container",
+      "x": 2652,
+      "y": 592,
       "width": 300,
       "height": 580
     },
     {
       "id": "prometheus",
       "label": "Prometheus",
-      "x": 90,
-      "y": 90,
       "subtitle": "Metrics Collection",
       "icon": "https://fd-infracodebase-v2-static-prd-hvdmeqbraxfjhdb9.z01.azurefd.net/public/icons/onprem/monitoring/prometheus.png",
+      "x": 90,
+      "y": 90,
       "parentId": "monitoring"
     },
     {
       "id": "grafana",
       "label": "Grafana",
-      "x": 90,
-      "y": 340,
       "subtitle": "Monitoring Dashboard",
       "icon": "https://fd-infracodebase-v2-static-prd-hvdmeqbraxfjhdb9.z01.azurefd.net/public/icons/onprem/monitoring/grafana.png",
+      "x": 90,
+      "y": 340,
       "parentId": "monitoring"
     },
     {
@@ -235,7 +235,7 @@
       "subtitle": "Encryption Keys",
       "icon": "https://fd-infracodebase-v2-static-prd-hvdmeqbraxfjhdb9.z01.azurefd.net/public/icons/aws/security/key-management-service.png",
       "x": 2742,
-      "y": 385
+      "y": 342
     },
     {
       "id": "terraform",
@@ -243,7 +243,15 @@
       "subtitle": "Infrastructure as Code",
       "icon": "https://fd-infracodebase-v2-static-prd-hvdmeqbraxfjhdb9.z01.azurefd.net/public/icons/onprem/iac/terraform.png",
       "x": -11,
-      "y": 49
+      "y": 300
+    },
+    {
+      "id": "git_push",
+      "label": "Git Push",
+      "subtitle": "Developer Code",
+      "icon": "/icons/onprem/vcs/git.png",
+      "x": -500,
+      "y": 300
     }
   ],
   "edges": [
@@ -342,22 +350,34 @@
       "label": "Outbound Traffic"
     },
     {
-      "id": "e17",
-      "source": "terraform",
-      "target": "vpc",
-      "label": "Provisions"
-    },
-    {
       "id": "e10",
       "source": "github_actions",
       "target": "argocd",
       "label": "Deploy Manifest"
     },
     {
-      "id": "e18",
-      "source": "terraform",
+      "id": "e19",
+      "source": "git_push",
       "target": "github_actions",
-      "label": "Configures"
+      "label": "Push Code"
+    },
+    {
+      "id": "e20",
+      "source": "github_actions",
+      "target": "terraform",
+      "label": "Runs Terraform"
+    },
+    {
+      "id": "e21",
+      "source": "terraform",
+      "target": "vpc",
+      "label": "Provisions VPC"
+    },
+    {
+      "id": "e22",
+      "source": "terraform",
+      "target": "security_layer",
+      "label": "Provisions Security"
     }
   ]
 }
