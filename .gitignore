@@ -1,5 +1,11 @@
+# Environment variables
+.env
+.env.local
+.env.*.local
+*.env
+
 # Terraform
-.terraform/
+**/.terraform/*
 *.tfstate
 *.tfstate.*
 *.tfvars
@@ -13,12 +19,39 @@ override.tf.json
 .terraformrc
 terraform.rc
 
-# Secrets
-.env
-.env.*
-*.pem
-*.key
-*.crt
+# Node.js / Frontend
+node_modules/
+.next/
+out/
+build/
+dist/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+lerna-debug.log*
+
+# Python / Backend
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+*.egg
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.mypy_cache/
+.dmypy.json
+dmypy.json
 
 # IDE
 .vscode/
@@ -26,12 +59,41 @@ terraform.rc
 *.swp
 *.swo
 *~
+.project
+.classpath
+.settings/
+*.sublime-project
+*.sublime-workspace
 
 # OS
 .DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
 Thumbs.db
+
+# Secrets
+*.pem
+*.key
+*.crt
+
+# Kubernetes secrets with actual values
+k8s/secret-values.yaml
+
+# Logs
+*.log
+logs/
+
+# Coverage
+coverage/
+*.cover
+.hypothesis/
+.pytest_cache/
 
 # Security scan reports
 checkov-report.json
 tfsec-report.json
 trivy-report.json
+dependency-check-report.html

@@ -1,10 +1,21 @@
-# Secure Application Architecture - Terraform Infrastructure
+# Secure AI Math Tutor - Full Stack Application
 
-Complete AWS infrastructure for a Next.js frontend + Python backend + AI services application with comprehensive security controls.
+A production-ready, secure AI-powered math tutor application deployed on AWS EKS with comprehensive security scanning, monitoring, and CI/CD pipeline.
 
-## Architecture Overview
+## Architecture
 
-This Terraform configuration provisions a production-ready, secure AWS infrastructure based on the architecture diagram with the following components:
+This application follows a secure, scalable architecture with:
+
+- **Frontend**: Next.js 14 (TypeScript) with Tailwind CSS
+- **Backend**: FastAPI with AI Agents SDK (Gemini 2.0)
+- **Infrastructure**: AWS EKS, VPC, Route53, S3, WAF, Shield
+- **Database**: MongoDB for data persistence
+- **Cache**: Redis for session management
+- **CI/CD**: GitHub Actions with Trivy, SonarQube, OWASP security scanning
+- **Deployment**: ArgoCD for GitOps continuous deployment
+- **Monitoring**: Prometheus & Grafana
+
+## Infrastructure Components
 
 ### Network Layer
 - **VPC** with DNS support and hostnames enabled
@@ -91,25 +102,105 @@ This Terraform configuration provisions a production-ready, secure AWS infrastru
    - Eliminated circular dependencies using security group rules
    - Implemented least-privilege IAM roles
 
+## Project Structure
+
+```
+.
+├── .github/
+│   └── workflows/
+│       └── security-scan.yml      # CI/CD pipeline with security scanning
+├── terraform/                      # Infrastructure as Code
+│   ├── main.tf                    # Provider configuration
+│   ├── variables.tf               # Input variables
+│   ├── outputs.tf                 # Output values
+│   ├── vpc.tf                     # VPC, subnets, NAT, IGW
+│   ├── eks.tf                     # EKS cluster configuration
+│   ├── security.tf                # WAF, Shield, Security Groups
+│   ├── alb.tf                     # Application Load Balancer
+│   ├── route53.tf                 # DNS configuration
+│   ├── s3.tf                      # S3 buckets
+│   └── helm.tf                    # Helm releases (ArgoCD, Prometheus)
+├── k8s/                           # Kubernetes manifests
+│   ├── namespace.yaml
+│   ├── secret.yaml
+│   ├── frontend-deployment.yaml
+│   ├── backend-deployment.yaml
+│   ├── mongodb-deployment.yaml
+│   ├── redis-deployment.yaml
+│   ├── hpa.yaml                   # Horizontal Pod Autoscaling
+│   ├── network-policy.yaml        # Network security policies
+│   └── argocd-application.yaml    # ArgoCD app definition
+├── frontend/                      # Next.js application
+│   ├── src/
+│   ├── Dockerfile
+│   └── package.json
+└── backend/                       # FastAPI application
+    ├── main.py
+    ├── requirements.txt
+    └── Dockerfile
+```
+
 ## Prerequisites
 
-- AWS CLI configured with appropriate credentials
-- Terraform >= 1.0
-- AWS account with permissions to create:
-  - VPC and networking resources
-  - EKS clusters
-  - IAM roles and policies
-  - KMS keys
-  - S3 buckets
-  - CloudWatch log groups
-  - Route53 hosted zones
-  - WAF Web ACLs
+- AWS Account with appropriate permissions
+- GitHub Account
+- Domain name (optional, for Route53)
+- The following tools installed:
+  - [Terraform](https://terraform.io) >= 1.7.0
+  - [kubectl](https://kubernetes.io/docs/tasks/tools/)
+  - [AWS CLI](https://aws.amazon.com/cli/) v2
+  - [Docker](https://docker.com)
+  - [Node.js](https://nodejs.org) >= 20
+  - [Python](https://python.org) >= 3.11
 
-## Configuration
+## Setup Instructions
 
-### Required Variables
+### 1. Configure AWS Credentials
 
-Create a `terraform.tfvars` file or set environment variables:
+```bash
+# Configure AWS CLI
+aws configure
+
+# Or export environment variables
+export AWS_ACCESS_KEY_ID="your-access-key"
+export AWS_SECRET_ACCESS_KEY="your-secret-key"
+export AWS_REGION="us-east-1"
+```
+
+### 2. Set Up Secrets
+
+#### GitHub Secrets
+
+Configure the following secrets in your GitHub repository:
+
+- `AWS_ROLE_ARN`: IAM role for GitHub Actions
+- `AWS_REGION`: AWS region (e.g., us-east-1)
+- `SONAR_TOKEN`: SonarQube authentication token
+- `SONAR_HOST_URL`: SonarQube server URL
+- `EKS_CLUSTER_NAME`: EKS cluster name
+- `ARGOCD_SERVER`: ArgoCD server URL
+- `ARGOCD_PASSWORD`: ArgoCD admin password
+
+#### Application Secrets
+
+Create a `.env` file in the backend directory:
+
+```bash
+cd backend
+cp .env.example .env
+# Edit .env and add your Gemini API key
+```
+
+Get your Gemini API key from [Google AI Studio](https://aistudio.google.com/app/apikey)
+
+### 3. Deploy Infrastructure
+
+```bash
+cd terraform
+
+# Copy and configure variables
+cp terraform.tfvars.example terraform.tfvars
+# Edit terraform.tfvars with your values
 
 ```hcl
 aws_region   = "us-east-1"
@@ -277,24 +368,151 @@ The following security items require manual configuration or are informational:
 5. **S3 Cross-Region Replication**: Optional for disaster recovery
 6. **IAM Policy Wildcards**: VPC Flow Logs role needs broad CloudWatch Logs permissions
 
+## Local Development
+
+### Frontend
+
+```bash
+cd frontend
+
+# Install dependencies
+npm install
+
+# Set environment variables
+cp .env.example .env.local
+# Edit .env.local
+
+# Run development server
+npm run dev
+
+# Open http://localhost:3000
+```
+
+### Backend
+
+```bash
+cd backend
+
+# Create virtual environment
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Set environment variables
+cp .env.example .env
+# Edit .env and add your GEMINI_API_KEY
+
+# Run development server
+python main.py
+
+# API docs available at http://localhost:8000/docs
+```
+
+### Docker Build
+
+```bash
+# Build frontend
+docker build -t secure-app-frontend:latest ./frontend
+
+# Build backend
+docker build -t secure-app-backend:latest ./backend
+```
+
+## CI/CD Pipeline
+
+The GitHub Actions workflow automatically:
+
+1. **Security Scanning**:
+   - SonarQube code quality analysis
+   - OWASP dependency vulnerability checking
+   - Trivy container image scanning
+   - Trivy filesystem scanning
+
+2. **Build**:
+   - Builds Docker images for frontend and backend
+   - Pushes images to GitHub Container Registry
+
+3. **Infrastructure**:
+   - Validates Terraform configuration
+   - Plans infrastructure changes
+   - Applies changes on main branch
+
+4. **Deployment**:
+   - Updates image tags in Kubernetes manifests
+   - Syncs ArgoCD application
+   - Waits for healthy deployment
+
+## Security Features
+
+- **WAF Protection**: AWS WAF with managed rule sets
+- **DDoS Protection**: AWS Shield (optional Advanced)
+- **Network Security**: Security groups, Network ACLs, Network Policies
+- **Encryption**: KMS encryption for EKS secrets
+- **HTTPS**: TLS termination at ALB with ACM certificates
+- **Container Scanning**: Trivy for vulnerability detection
+- **Code Analysis**: SonarQube for code quality
+- **Dependency Checking**: OWASP for known vulnerabilities
+- **Least Privilege**: IAM roles with minimal permissions
+- **Secrets Management**: Kubernetes secrets, External Secrets Operator
+
+## Troubleshooting
+
+### Pods not starting
+
+```bash
+# Check pod status
+kubectl describe pod <pod-name> -n secure-app
+
+# Check logs
+kubectl logs <pod-name> -n secure-app
+
+# Check events
+kubectl get events -n secure-app --sort-by='.lastTimestamp'
+```
+
+### ALB not accessible
+
+```bash
+# Check ALB status
+kubectl get ingress -n secure-app
+
+# Check target groups
+aws elbv2 describe-target-health --target-group-arn <tg-arn>
+```
+
+### Database connection issues
+
+```bash
+# Test MongoDB connectivity
+kubectl run -it --rm mongo-test --image=mongo:7.0 --restart=Never -- mongosh mongodb://mongodb:27017
+
+# Test Redis connectivity
+kubectl run -it --rm redis-test --image=redis:7-alpine --restart=Never -- redis-cli -h redis ping
+```
+
 ## Cleanup
 
 To destroy all resources:
 
 ```bash
-terraform destroy
-```
+# Delete Kubernetes resources
+kubectl delete namespace secure-app
+kubectl delete namespace argocd
 
-**Warning**: This will delete all resources including data. Ensure you have backups before destroying.
+# Destroy infrastructure
+cd terraform
+terraform destroy
+
+# Clean up Docker images
+docker system prune -a
+```
 
 ## License
 
-This infrastructure code is provided as-is for educational and production use.
+MIT
 
 ## Support
 
-For issues or questions, refer to:
-- [AWS EKS Documentation](https://docs.aws.amazon.com/eks/)
-- [Terraform AWS Provider](https://registry.terraform.io/providers/hashicorp/aws/latest/docs)
-- [Checkov Documentation](https://www.checkov.io/)
-- [tfsec Documentation](https://aquasecurity.github.io/tfsec/)
+For issues and questions, please open a GitHub issue.
